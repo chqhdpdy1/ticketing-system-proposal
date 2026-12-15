@@ -1,0 +1,16 @@
+name: ticketing-test
+
+services:
+  acceptance:
+    build:
+      context: .
+      target: acceptance
+    environment:
+      JDBC_URL: jdbc:postgresql://db:5432/ticketing
+      DB_PASSWORD: ${SITE_DB_PASSWORD:-ticketing-demo-local}
+      REDIS_HOST: redis
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy

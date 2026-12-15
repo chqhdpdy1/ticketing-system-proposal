@@ -1,0 +1,115 @@
+.admin {
+    --page: #eef1f5;
+    --panel: #fff;
+    --ink: #15243b;
+    --muted: #52647b;
+    --line: #cbd5e2;
+    --accent: #a32142;
+    --button: #244a82;
+    --onbutton: #fff;
+}
+
+.admin-content {
+    display: grid;
+    gap: 20px;
+}
+
+.admin-login { max-width: 420px }
+.admin .panel select { max-width: none }
+.admin .panel a { color: var(--button); text-decoration: underline }
+.admin table { width: 100%; margin-top: 18px; border-collapse: collapse; text-align: left }
+.admin th, .admin td { padding: 9px 12px; border-bottom: 1px solid var(--line) }
+.admin-toolbar { display: grid; gap: 14px; }
+.admin-toolbar label { font-weight: 650; }
+.admin-toolbar nav, .admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.admin button:not(.primary), .admin-toolbar select { border: 1px solid var(--line); color: var(--ink); background: white; border-radius: 6px; padding: 7px 12px; }
+.admin-toolbar button[aria-pressed=true] { background: var(--button); color: white; }
+.admin .admin-actions label { display: flex; align-items: center; gap: 6px; }
+.admin .admin-actions input[type=checkbox] { width: auto; }
+.admin-table { overflow-x: auto; }
+.admin .panel + .panel { margin-top: 16px; }
+
+.platform-content {
+    display: grid;
+    gap: 16px;
+}
+
+.platform-content #platform-create:empty {
+    display: none;
+}
+
+.platform-heading, .platform-sites li, .platform-member-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.platform-heading, .platform-sites li {
+    justify-content: space-between;
+}
+
+.platform-heading h2, .platform-heading .primary, .platform-sites .quiet,
+.platform-member-form label, .platform-member-form .primary {
+    margin: 0;
+}
+
+.platform-sites {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+}
+
+.platform-sites li {
+    border-top: 1px solid var(--line);
+    padding-block: 12px;
+    overflow-wrap: anywhere;
+}
+
+.platform-member-form {
+    align-items: end;
+    margin-top: 12px;
+}
+
+.platform-form {
+    max-width: 560px;
+}
+
+.platform-form select {
+    max-width: 100%;
+}
+
+.publication-settings textarea {
+    width: 100%;
+    resize: vertical;
+    font: inherit;
+    color: var(--ink);
+    background: var(--page);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 9px 11px;
+}
+
+.publication-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-block: 20px 12px;
+}
+
+.publication-actions .quiet, .publication-actions .primary {
+    margin: 0;
+}
+
+.publication-actions a:not(.quiet) {
+    color: var(--button);
+    text-decoration: underline;
+}
+
+.publication-conflict {
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--page);
+}

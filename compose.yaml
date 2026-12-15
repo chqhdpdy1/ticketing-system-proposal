@@ -1,0 +1,15 @@
+name: ticketing-site-cinema
+
+include:
+  - path: compose.site.yaml
+    env_file: demo.env
+
+services:
+  load:
+    image: grafana/k6:2.4.0
+    profiles: [load]
+    environment:
+      BASE_URL: http://app:8080
+    volumes:
+      - ./test/load.js:/scripts/load.js:ro
+    command: ["run", "/scripts/load.js"]

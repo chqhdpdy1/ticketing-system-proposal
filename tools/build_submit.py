@@ -43,7 +43,7 @@ def split_into_sections(body_html: str) -> str:
 
 
 def main():
-    src = Path("/projects/sandbox/report/proposal-submit.md")
+    src = Path(__file__).resolve().parents[1] / "report" / "proposal-submit.md"
     md = src.read_text(encoding="utf-8")
     body = bh.md_to_html(md)
     body = split_into_sections(body)
@@ -67,7 +67,7 @@ def main():
 </body>
 </html>"""
 
-    out = Path("/projects/sandbox/report/Ticketing-System-Proposal.html")
+    out = src.with_name("Ticketing-System-Proposal.html")
     out.write_text(doc, encoding="utf-8")
     print(f"OK -> {out} ({len(doc)} bytes)")
 

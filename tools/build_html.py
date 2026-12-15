@@ -244,19 +244,19 @@ tr:nth-child(even) td { background: #f6f8fb; }
 
 
 def main():
-    root = Path("/projects/sandbox/design/current")
+    root = Path(__file__).resolve().parents[1] / "design" / "current"
     parts = [
-        ("01-project-proposal.md", "제안서 (Project Proposal)"),
-        ("02-architecture.md", "부록 A. 시스템 아키텍처 설계"),
-        ("03-domain-model.md", "부록 B. 도메인 모델 및 데이터 설계"),
-        ("04-tech-stack.md", "부록 C. 기술 스택 및 참조 시스템 조사"),
+        ("01-project-proposal.md", "제품 목표와 범위"),
+        ("02-architecture.md", "아키텍처의 결정과 근거"),
+        ("03-domain-model.md", "거래 데이터와 인터페이스"),
+        ("04-tech-stack.md", "구현 기술과 검증 결과"),
     ]
 
     sections_html = []
     toc_items = []
     for idx, (fname, title) in enumerate(parts):
         md = (root / fname).read_text(encoding="utf-8")
-        body = md_to_html(md)
+        body = md_to_html(md).replace('href="../../docs/', 'href="../docs/')
         anchor = f"sec{idx}"
         toc_items.append(f'<li><a href="#{anchor}">{html.escape(title)}</a></li>')
         cls = "doc-section" if idx > 0 else ""
@@ -266,14 +266,10 @@ def main():
     <div class="cover">
       <div class="badge">KOOKMIN UNIVERSITY · SOFTWARE ARCHITECTURE</div>
       <h1>Ticketing System</h1>
-      <div class="sub">범용 선착순(First-Come-First-Served) 판매 플랫폼<br/>
-      &mdash; 첫 번째 도메인: 영화관 티켓 예매 &mdash;</div>
+      <div class="sub">독립 사이트로 배포하는 선착순 판매 엔진</div>
       <div class="meta">
-        <div><b>과제</b> HW1. Project Proposal</div>
-        <div><b>팀 명</b> Ticketing System (1인 팀)</div>
-        <div><b>이름</b> 홍석준</div>
-        <div><b>학번</b> 20213098</div>
-        <div><b>소속</b> 소프트웨어학과 4학년</div>
+        <div><b>버전</b> v7</div>
+        <div><b>검증일</b> 2026년 12월 15일</div>
       </div>
     </div>
     """
@@ -289,7 +285,7 @@ def main():
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Ticketing System - Project Proposal</title>
+<title>Ticketing System - 독립 사이트 아키텍처 v7</title>
 <style>{CSS}</style>
 </head>
 <body>
@@ -300,7 +296,7 @@ def main():
 </body>
 </html>"""
 
-    out_path = Path("/projects/sandbox/design/full-design.html")
+    out_path = root.parent / "full-design.html"
     out_path.write_text(doc, encoding="utf-8")
     print(f"OK -> {out_path} ({len(doc)} bytes)")
 
