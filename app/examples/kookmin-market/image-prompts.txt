@@ -1,0 +1,27 @@
+Built-in image_gen
+
+Product atlas
+
+Use case: product-mockup
+Asset type: single professional merchandising photography sprite atlas for a Korean campus lifestyle shop.
+Output exactly 2:1 landscape 3072x1536. This single bitmap will be displayed as a contact print and sliced programmatically into EIGHT square tiles, EXACTLY FOUR COLUMNS across and TWO ROWS vertically. Strict equal size slots, straight edges, no borders, NO gutters, NO panels with rounded corners, no captions, no layout graphics. Absolutely no object, strap or shadow overlaps another cell. Each square has a single physical item, fully visible and centered, with 12 to 15 percent breathing room. The only lettering on any product is the same single capital varsity slab-serif 'K'. No other words, tags or logos.
+The product styling is understated, tactile, sophisticated Korean lifestyle brand editorial photography with a warm directional morning sun from upper left, elegant cast shadows, quiet cool off-white, warm pearl, and ice-grey seamless matte studio backgrounds with small color variation between the tiles. Fine realistic materials, high-end 85mm lens, high contrast, crisp and rich colors.
+Top row, left to right:
+1. Rich dark navy washed cotton curved brim baseball cap with a bold cream embroidered varsity letter K on front, three-quarter view facing left.
+2. Natural ivory canvas everyday tote bag with two long natural cream handles fully within slot, structured silhouette with soft folds, navy blue large screen printed varsity K centered.
+3. A shiny butter yellow cylindrical ceramic coffee mug, curved handle on the right, dark cobalt blue varsity K centered on front. Slightly above eye level.
+4. Premium sporty heather grey collegiate crewneck sweatshirt, folded square with sleeves tucked, ribbed crew collar and prominent dark navy varsity K appliqué on chest, flat lay.
+Bottom row, left to right:
+5. Cobalt blue hard cover A5 spiral notebook, white K, black metal spiral binding on the long left edge, diagonally placed flat lay.
+6. Off-white matte stainless insulated straight tumbler with a navy blue screw lid, small navy K.
+7. Vivid orange flat woven webbing fabric key fob wrist loop with a white woven K on the fabric near the silver metal split ring. Diagonal lay.
+8. A lightly padded dark navy rectangular zippered pencil case pouch with a small white embroidered varsity K on the front, with silver zip, horizontal three-quarter view.
+Constraints: photograph all specified objects exactly once, no extraneous props, no humans, no floating text, no watermark. Two rows. Four items per row.
+
+Store campaign, using the atlas as a reference
+
+Use case: ads-marketing
+Asset type: ultra-wide panoramic hero photograph for a Korean university lifestyle online merchandise store, NO banner text.
+Input image 1 is product reference only for the exact navy K cap, yellow K mug, navy K notebook, folded heather grey K sweatshirt, and orange wrist loop. Use these five items exactly, keep same colors, varsity K and shape. Create an entirely new single scene, not a grid.
+Composition: premium studio campaign photo 3:1 landscape aspect. Keep left 45% of image empty seamless buttery light ivory backdrop, subtle raking leaf shadows from a sunny tall window at upper left and a matte lightly textured matching sand floor, empty foreground. No props or lettering at all in left 45%, it must be suitable for HTML text to be added later. On right 55% a carefully art-directed close still life of the reference products in a casually preppy Korean campus bookstore style. On a pale warm wood surface the navy baseball cap is the main item, three-quarter toward front left sitting on a folded heather grey college sweatshirt with a subtle navy varsity letter visible in a fold. Front right is the yellow mug facing camera with dark navy K over the rich blue closed spiral notebook with its silver binding and the orange wrist strap key fob resting close in foreground. All products fully inside the right half of the frame and grouped in relationship, occupying 78 percent of total frame height, with horizontal space on both sides.
+Mood: warm winter morning sun enters through the window at the left, tactile cotton, glossy glazed ceramic, elegant dappled shadows and full soft warm cream color grading, navy with butter yellow accents. Hyper-realistic editorial still life photograph, 70mm slight overhead perspective, intentional styling. No other marks except the single letter K on items. No models, grids, borders, captions, headlines, typographic overlay, buttons, watermarks.

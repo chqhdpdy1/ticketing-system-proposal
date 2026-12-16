@@ -1,0 +1,59 @@
+name: ticketing-site-${SITE_SLUG:?Set SITE_SLUG}
+
+services:
+  app:
+    image: ${SITE_IMAGE:-ticketing-site:local}
+    build:
+      context: .
+      labels:
+        org.ticketing.source: ${SITE_SOURCE_HASH:-unmanaged}
+    pull_policy: never
+    environment:
+      APP_BIND: 0.0.0.0
+      JDBC_URL: jdbc:postgresql://db:5432/ticketing
+      DB_PASSWORD: ${SITE_DB_PASSWORD:?Set SITE_DB_PASSWORD}
+      REDIS_HOST: redis
+      SITE_SLUG: ${SITE_SLUG:?Set SITE_SLUG}
+      SITE_TEMPLATE: ${SITE_TEMPLATE:?Set SITE_TEMPLATE}
+      SITE_NAME: ${SITE_NAME:?Set SITE_NAME}
+      SITE_DEMO: "${SITE_DEMO:-false}"
+      SITE_LOCAL_ADMIN: "${SITE_LOCAL_ADMIN:-false}"
+      SITE_ADMIN_PASSWORD: ${SITE_ADMIN_PASSWORD:-}
+      SERVER_SERVLET_SESSION_COOKIE_NAME: TICKET_${SITE_SLUG}
+    ports: ["${SITE_BIND:-127.0.0.1}:${SITE_PORT:-8080}:8080"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/ready"]
+      interval: 2s
+      timeout: 2s
+      retries: 45
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: ticketing
+      POSTGRES_USER: ticketing
+      POSTGRES_PASSWORD: ${SITE_DB_PASSWORD:?Set SITE_DB_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ticketing -d ticketing"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  redis:
+    image: redis:7.4
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+volumes:
+  postgres-data:

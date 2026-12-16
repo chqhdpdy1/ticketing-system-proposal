@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Ticketing · 운영 콘솔</title>
+    <link rel="stylesheet" href="/console.css">
+    <script src="/console.js" defer></script>
+</head>
+<body>
+    <div id="locked" class="center" hidden>
+        <section class="notice">
+            <i data-icon="lock"></i>
+            <h1>관리자 전용 화면입니다</h1>
+            <p id="lockMessage">관리 PC에서 <strong>관리자로 실행.cmd</strong>를 더블클릭해 접속하세요.</p>
+        </section>
+    </div>
+    <div id="loading" class="center" role="status">운영 콘솔에 연결하고 있습니다…</div>
+    <div id="console" class="shell" hidden>
+        <aside>
+            <div class="brand"><i data-icon="logo"></i><div>Ticketing<small>운영 콘솔</small></div></div>
+            <div class="site-label">등록된 사이트 <span id="count">0</span></div>
+            <nav id="sites" aria-label="등록된 사이트"></nav>
+            <button id="add"><i data-icon="plus"></i>새 사이트</button>
+            <div class="owner">
+                <i data-icon="shield"></i>
+                <div>로컬 관리자<small>이 PC 전용</small></div>
+                <button id="logout" aria-label="로그아웃" title="로그아웃"><i data-icon="logout"></i></button>
+            </div>
+        </aside>
+        <main>
+            <header>
+                <div class="breadcrumb"><i data-icon="grid"></i>사이트 관리<i data-icon="right"></i><b>상태 모니터링</b></div>
+                <div class="refresh">
+                    <span id="stamp" role="status"></span>
+                    <label class="toggle"><input type="checkbox" checked id="auto"><span></span>10초 자동 갱신</label>
+                    <button id="refresh" aria-label="지금 새로고침" title="지금 새로고침"><i data-icon="refresh"></i></button>
+                </div>
+            </header>
+            <div class="content">
+                <div id="error" class="alert" role="alert" hidden></div>
+                <section id="empty" class="notice" hidden>
+                    <i data-icon="server"></i>
+                    <h1 id="emptyHeading">등록된 사이트가 없습니다</h1>
+                    <p id="emptyMessage">새 사이트를 추가하면 서버와 데이터베이스 상태가 표시됩니다.</p>
+                    <button id="retry" hidden>기본 영화관 다시 시작</button>
+                </section>
+                <div id="dashboard" hidden>
+                    <div class="headline">
+                        <div>
+                            <h1 id="siteName"></h1>
+                            <div class="address"><i data-icon="globe"></i><span id="url"></span></div>
+                        </div>
+                        <div class="actions">
+                            <a id="adminLink" class="button" target="_blank" rel="noopener noreferrer">운영자 페이지<i data-icon="external"></i></a>
+                            <a id="publicLink" class="button primary" target="_blank" rel="noopener noreferrer">사이트 열기<i data-icon="external"></i></a>
+                        </div>
+                    </div>
+                    <div id="operation" class="alert info" role="status" hidden></div>
+                    <div class="title"><h2>내부 서비스 상태</h2><span id="total" class="badge"></span></div>
+                    <div id="services"></div>
+                    <p class="caption"><i data-icon="info"></i>방문자 주소 · <span id="visitorAddress"></span></p>
+                    <section class="control box">
+                        <div class="control-title">
+                            <div><h2>사이트 제어</h2><p id="jobMessage"></p></div>
+                            <div class="actions">
+                                <button id="start"><i data-icon="play"></i>사이트 시작</button>
+                                <button id="update"><i data-icon="refresh"></i>최신 버전 반영</button>
+                                <button id="stop" class="danger"><i data-icon="stop"></i>사이트 중지</button>
+                            </div>
+                        </div>
+                        <dl class="facts">
+                            <div><dt>사이트 식별자</dt><dd id="slug"></dd></div>
+                            <div><dt>판매 방식</dt><dd id="template"></dd></div>
+                            <div><dt>Docker 호스트</dt><dd id="context"></dd></div>
+                            <div><dt>연결 주소</dt><dd id="binding"></dd></div>
+                            <div><dt>마지막 정상 버전</dt><dd id="version"></dd></div>
+                        </dl>
+                    </section>
+                    <section class="activity box">
+                        <div><h2>최근 상태 변화</h2><small>현재 탭에서 확인한 기록</small></div>
+                        <ol id="events"></ol>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <dialog id="newSite" aria-labelledby="newTitle">
+        <form id="create">
+            <div class="modal-head"><h2 id="newTitle">새 사이트</h2><button type="button" data-close aria-label="닫기"><i data-icon="close"></i></button></div>
+            <p>새 서버와 전용 저장소를 준비합니다. 첫 판매 전 운영자 페이지에서 사이트를 게시하세요.</p>
+            <div class="fields">
+                <label>사이트 이름<input name="name" required maxlength="80" placeholder="예) 별빛 마켓" autocomplete="off"></label>
+                <label>식별자<input name="slug" required maxlength="63" pattern="[a-z0-9]+(\-[a-z0-9]+)*" placeholder="예) star-market" title="영문 소문자, 숫자, 중간 하이픈" autocomplete="off"></label>
+                <label>판매 방식<select name="template"><option value="cinema">좌석형</option><option value="goods">수량형</option></select></label>
+                <label><span id="passwordLabel">운영자 초기 비밀번호 (선택)</span>
+                    <input type="password" name="password" autocomplete="new-password" aria-describedby="passwordHint">
+                </label>
+            </div>
+            <small id="passwordHint" aria-live="polite"></small>
+            <details>
+                <summary>배포 위치와 포트 설정</summary>
+                <div class="fields">
+                    <label>Docker 호스트<input name="context" value="default" placeholder="default"></label>
+                    <label>호스트 포트<input type="number" name="port" min="1" max="65535" placeholder="자동 선택"></label>
+                    <label>바인딩 IPv4<input name="bind" value="127.0.0.1"></label>
+                    <label>공개 주소<input name="url" type="url" placeholder="https://example.com"></label>
+                </div>
+                <small>원격 호스트는 미리 등록한 Docker context와 공개 주소가 필요합니다.</small>
+            </details>
+            <div class="alert" role="alert" id="creationError" hidden></div>
+            <div class="actions"><button type="button" data-close>취소</button><button class="primary" type="submit">생성 및 시작</button></div>
+        </form>
+    </dialog>
+    <dialog id="updateDialog" aria-labelledby="updateTitle">
+        <div class="modal-head"><h2 id="updateTitle">최신 버전을 반영할까요?</h2></div>
+        <p><b id="updateName"></b>에 현재 프로젝트의 코드를 배포하고 사이트를 시작합니다. 앱 교체 중에는 접속이 끊길 수 있으며 DB 변경도 적용됩니다.</p>
+        <div class="actions"><button type="button" data-close autofocus>취소</button><button class="primary" id="confirmUpdate">반영하기</button></div>
+    </dialog>
+    <dialog id="confirm" aria-labelledby="stopTitle">
+        <div class="modal-head"><h2 id="stopTitle">사이트를 중지할까요?</h2></div>
+        <p><b id="stopName"></b>의 웹 서버, PostgreSQL, Redis가 함께 중지됩니다. 방문자는 접속할 수 없으며 기존 주문과 회원 데이터는 보존됩니다.</p>
+        <div class="actions"><button type="button" data-close autofocus>취소</button><button class="danger" id="confirmStop">중지하기</button></div>
+    </dialog>
+</body>
+</html>

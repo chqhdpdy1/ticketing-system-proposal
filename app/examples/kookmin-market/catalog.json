@@ -1,0 +1,82 @@
+[
+  {
+    "event": "패션·잡화",
+    "photo": "cap.jpg",
+    "externalRef": "KM-CAP",
+    "name": "K 로고 워싱 볼캡",
+    "unitPrice": 24000,
+    "totalQty": 30,
+    "maxPerOrder": 2,
+    "description": "부드럽게 워싱한 네이비 코튼 위에 크림색 K 자수를 놓았습니다. 뒤쪽 버클로 둘레를 조절할 수 있어요."
+  },
+  {
+    "event": "패션·잡화",
+    "photo": "tote.jpg",
+    "externalRef": "KM-TOTE",
+    "name": "데일리 캔버스백",
+    "unitPrice": 18000,
+    "totalQty": 40,
+    "maxPerOrder": 2,
+    "description": "탄탄한 아이보리 캔버스에 네이비 로고를 더했습니다. A4 교재와 노트를 편하게 담고 어깨에 멜 수 있는 넉넉한 크기예요."
+  },
+  {
+    "event": "패션·잡화",
+    "photo": "sweatshirt.jpg",
+    "externalRef": "KM-SWEATSHIRT",
+    "name": "바시티 맨투맨",
+    "unitPrice": 39000,
+    "totalQty": 18,
+    "maxPerOrder": 1,
+    "description": "그레이 코튼 소재에 입체적인 네이비 패치를 붙인 크루넥 맨투맨입니다. 여유 있는 핏의 단일 사이즈예요."
+  },
+  {
+    "event": "리빙",
+    "photo": "mug.jpg",
+    "externalRef": "KM-MUG",
+    "name": "버터 옐로우 머그",
+    "unitPrice": 12000,
+    "totalQty": 24,
+    "maxPerOrder": 3,
+    "description": "따뜻한 버터 옐로우 컬러의 350mL 도자기 머그입니다. 넓은 손잡이로 편하게 잡을 수 있어요."
+  },
+  {
+    "event": "리빙",
+    "photo": "bottle.jpg",
+    "externalRef": "KM-BOTTLE",
+    "name": "스탠다드 텀블러",
+    "unitPrice": 22000,
+    "totalQty": 16,
+    "maxPerOrder": 2,
+    "description": "네이비 뚜껑과 크림색 몸체가 어우러진 450mL 스테인리스 텀블러입니다. 가방 옆 주머니에 쏙 들어가는 슬림한 디자인이에요."
+  },
+  {
+    "event": "문구·소품",
+    "photo": "notebook.jpg",
+    "externalRef": "KM-NOTEBOOK",
+    "name": "코발트 스프링 노트",
+    "unitPrice": 6500,
+    "totalQty": 50,
+    "maxPerOrder": 4,
+    "description": "필기하기 좋은 A5 크기의 줄 노트입니다. 단단한 표지와 옆으로 넘기는 스프링 제본으로 책상 위에 평평하게 펼칠 수 있어요."
+  },
+  {
+    "event": "문구·소품",
+    "photo": "strap.jpg",
+    "externalRef": "KM-STRAP",
+    "name": "오렌지 스트랩 키링",
+    "unitPrice": 7500,
+    "totalQty": 5,
+    "maxPerOrder": 2,
+    "description": "선명한 오렌지색 웨빙 스트랩에 은색 고리를 달았습니다. 열쇠나 파우치에 걸어 가방 속에서도 금방 찾을 수 있어요."
+  },
+  {
+    "event": "문구·소품",
+    "photo": "pouch.jpg",
+    "externalRef": "KM-POUCH",
+    "name": "미니 로고 펜 파우치",
+    "unitPrice": 11000,
+    "totalQty": 20,
+    "maxPerOrder": 2,
+    "description": "도톰한 네이비 원단에 작은 K 자수를 놓은 지퍼 파우치입니다. 펜과 형광펜, 작은 문구류를 한곳에 담아 보세요."
+  }
+]

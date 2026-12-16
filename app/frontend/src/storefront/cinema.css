@@ -1,0 +1,142 @@
+/* The supplied catalog contains a 3 by 2 grid. Cover each frame without bleeding adjacent tiles. */
+.art { position: relative; overflow: hidden; background: var(--hero); container-type: size }
+.art::before {
+    content: ""; position: absolute; top: 50%; left: 50%; width: max(100cqw, 100cqh);
+    aspect-ratio: 1; transform: translate(-50%,-50%); background: url("../catalog.png") var(--tile) / 300% 200% no-repeat;
+}
+.art-0 { --tile: 0 0 }
+.art-1 { --tile: 50% 0 }
+.art-2 { --tile: 100% 0 }
+.art-3 { --tile: 0 100% }
+.art-4 { --tile: 50% 100% }
+.art-5 { --tile: 100% 100% }
+.hero { position: relative; isolation: isolate; overflow: hidden; background: var(--hero) }
+.hero .hero-art {
+    position: absolute; z-index: -2; top: 0; bottom: 0;
+    width: min(73%,1050px); left: max(27%,calc(50% - 280px));
+}
+.hero-art::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg,var(--hero),rgb(8 11 18 / 70%) 14%,transparent 48%),
+                linear-gradient(0deg,rgb(8 11 18 / 72%),transparent 30%,transparent 85%,rgb(8 11 18 / 20%));
+}
+.hero-art.art-0::before { left: 53%; top: 46% }
+.hero-copy {
+    min-height: clamp(414px,36vw,505px); position: relative; padding-block: 54px;
+    display: flex; flex-direction: column; align-items: start; justify-content: center;
+}
+.eyebrow { display: flex; align-items: center; gap: 10px; color: var(--accent); font: 700 12px Arial,sans-serif; letter-spacing: .16em }
+.eyebrow span { width: 23px; height: 2px; background: currentColor }
+.hero h1 { font-size: clamp(44px,4.6vw,69px); letter-spacing: -.065em; line-height: 1.18; margin-block: 18px; max-width: 75% }
+.movie-info { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; color: #d0d2dc; font-size: 15px }
+.movie-info > span:empty { height: 12px; width: 1px; background: #777981 }
+.rating {
+    display: inline-grid; place-items: center; min-width: 23px; min-height: 23px; border-radius: 4px; padding: 2px;
+    font: 900 14px Arial,sans-serif; background: #be273a; color: #fff; letter-spacing: -.05em;
+}
+.age-12 { background: #f4c235; color: #292106 }
+.age-15 { background: #e97425 }
+.age-ALL { background: #198755; font-size: 11px }
+.synopsis { max-width: min(44%,455px); margin-top: 21px; color: #caced9; line-height: 1.8; font-size: 15px; text-wrap: pretty }
+.hero-buttons { display: flex; gap: 12px; margin-top: 30px }
+.hero-buttons button { min-width: 141px; min-height: 50px }
+.hero-detail { background: #ffffff12; border-color: #ffffff45 }
+.hero-detail:hover, .slides button:hover { background: #ffffff28 }
+.slides { position: absolute; bottom: 34px; right: 0; display: flex; align-items: center; gap: 15px }
+.slides button { border: 1px solid #ffffff60; border-radius: 50%; color: white; background: #0a0b1060; width: 37px; height: 37px }
+.slides span { display: flex; align-items: center; gap: 10px; font: 600 14px Arial,sans-serif }
+.slides i { width: 28px; height: 1px; background: #ffffff80 }
+.chart { padding-top: 32px }
+.movie-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 26px }
+.movie-card { position: relative; min-width: 0 }
+.movie-card a { display: block }
+.poster { position: relative; aspect-ratio: 1.24; border-radius: 12px; overflow: hidden; background: var(--hero) }
+.poster .art { width: 100%; height: 100%; transition: transform .35s ease }
+.poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(140deg,#06091380,transparent 45%) }
+.movie-card a:hover .art { transform: scale(1.045) }
+.rank { position: absolute; z-index: 1; top: 5px; left: 16px; font: italic 800 49px Arial,sans-serif; text-shadow: 0 2px 8px #0006 }
+.poster .rating { position: absolute; z-index: 1; right: 15px; top: 16px }
+.movie-card h3 { margin: 15px 88px 2px 0; font-size: 21px; letter-spacing: -.045em; line-height: 1.45 }
+.movie-card p { color: var(--muted); font-size: 14px; margin-right: 88px }
+.movie-card button {
+    display: inline-flex; justify-content: center; padding: 8px 12px; position: absolute; bottom: 7px; right: 0;
+    border: 1px solid var(--line); color: var(--ink); font-size: 14px; font-weight: 700; background: transparent; border-radius: 6px;
+}
+.movie-card button:enabled:hover { background: var(--button); border-color: transparent }
+.detail { display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); align-items: start; gap: 48px }
+.detail .art { aspect-ratio: .96; border-radius: 15px }
+.detail h1 { font-size: clamp(32px,4.4vw,50px); margin-bottom: 8px }
+.detail h2 { font-size: 18px; margin: 24px 0 8px }
+.detail-copy > p:not(.movie-info) { color: #c5c8d1; line-height: 1.8 }
+.detail-copy .primary { margin-top: 8px; min-width: 160px }
+.dates, .slots { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px }
+.dates button { white-space: nowrap; font-size: 14px; padding: 9px 12px }
+.slots small { display: block; color: var(--muted); margin-top: 2px }
+.slots button { min-width: 120px }
+.slots strong { font-size: 19px }
+button.chosen { border-color: var(--accent); color: var(--accent); background: #ff667410; box-shadow: inset 0 0 0 1px var(--accent) }
+.schedule-row { display: flex; align-items: center; gap: 22px; padding-block: 24px; border-top: 1px solid var(--line) }
+.schedule-row .art { width: 110px; aspect-ratio: 1; border-radius: 9px }
+.schedule-row h3 { margin-bottom: 7px; font-size: 23px }
+.schedule-row .slots { margin: 0 0 0 auto }
+
+@media(min-width: 1540px) {
+    .hero-art { mask-image: linear-gradient(90deg,#000 84%,transparent) }
+}
+@media(max-width: 900px) {
+    .hero .hero-art { width: 81%; left: 25% }
+    .movie-grid { gap: 16px }
+    .movie-card button { position: static; margin-top: 12px; width: 100% }
+    .movie-card p, .movie-card h3 { margin-right: 0 }
+    .detail { gap: 24px }
+    .schedule-row { flex-wrap: wrap }
+    .schedule-row .slots { margin: 0 }
+}
+@media(max-width: 700px) {
+    .hero-copy { min-height: 440px; padding: 142px 0 26px; justify-content: flex-end }
+    .hero h1 { max-width: 100%; font-size: 38px; margin-block: 10px }
+    .hero .hero-art { left: 0; width: 100%; bottom: 12% }
+    .hero-art::after { background: linear-gradient(0deg,var(--hero),#080b12cb 28%,transparent 86%) }
+    .hero-art.art-0::before { left: 50%; top: 39% }
+    .eyebrow { font-size: 10px }
+    .movie-info { font-size: 13px; gap: 9px }
+    .synopsis { max-width: 100%; margin-top: 13px; font-size: 13px; line-height: 1.6 }
+    .hero-buttons { margin-top: 20px; gap: 9px; width: 100% }
+    .hero-buttons button { flex: 1; min-width: 0; font-size: 14px; min-height: 44px; padding: 8px 6px }
+    .slides { top: 16px; bottom: auto; gap: 9px }
+    .slides i { width: 14px }
+    .slides button { width: 32px; height: 32px; padding: 4px }
+    .chart { padding-top: 24px }
+    .movie-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 12px }
+    .poster { aspect-ratio: .85 }
+    .poster .rating { top: 10px; right: 9px }
+    .rank { font-size: 34px; left: 10px }
+    .movie-card h3 { font-size: 17px; margin-top: 10px }
+    .movie-card p { font-size: 12px }
+    .detail { grid-template-columns: minmax(0,1fr); gap: 16px }
+    .detail .art { aspect-ratio: 1.7 }
+    .detail .primary { width: 100% }
+    .schedule-row { gap: 14px }
+    .schedule-row .art { width: 76px }
+    .schedule-row h3 { font-size: 19px }
+    .schedule-row .slots { width: 100% }
+    .dates { flex-wrap: nowrap; overflow: auto; max-width: 100%; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: var(--line) transparent }
+}
+@media(prefers-reduced-motion: reduce) {
+    .poster .art { transition: none }
+}
+
+/* Preserve the whole poster when a wide banner and a tall card share the same image. */
+.art.uploaded-art { background: #10131d }
+.art.uploaded-art::before {
+    inset: -24px; width: auto; height: auto; transform: none; aspect-ratio: auto;
+    background: var(--poster-image) center / cover no-repeat;
+    filter: blur(21px) brightness(.54);
+}
+.uploaded-art img { position: relative; width: 100%; height: 100%; display: block; object-fit: contain }
+.hero .uploaded-art img { object-position: 70% center; padding-block: 16px }
+.detail .uploaded-art { aspect-ratio: .82 }
+@media(max-width: 700px) {
+    .hero .uploaded-art img { object-position: center top; padding: 0 }
+    .detail .uploaded-art { width: 100%; height: min(100vw,440px) }
+}

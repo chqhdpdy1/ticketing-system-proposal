@@ -1,0 +1,383 @@
+/* Shared controls for the site operator, kept separate from storefront themes. */
+.admin-login { max-width: 420px }
+.admin {
+    --page: #f4f6fa;
+    --panel: white;
+    --ink: #15233c;
+    --muted: #627188;
+    --line: #e1e6ef;
+    --accent: #2860ec;
+    --button: #2459d6;
+    --onbutton: white;
+    --tint: #edf3ff;
+    --stroke: #d1d9e6;
+    --gutter: clamp(22px, 3vw, 54px);
+    color-scheme: light;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.025em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+.admin h1, .admin h2, .admin h3 { line-height: 1.35; letter-spacing: -.045em }
+.admin h1 { font-size: 27px; font-weight: 760 }
+.admin h2 { font-size: 18px }
+.admin h3 { font-size: 15px }
+.admin small { font-size: 12px; font-weight: 450; color: var(--muted); display: block; margin-top: 3px }
+.admin p { line-height: 1.65 }
+.admin .muted { color: var(--muted); font-size: 13px }
+.admin a { color: var(--button); font-weight: 650 }
+.admin button, .admin .ops-go {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid var(--stroke);
+    border-radius: 8px;
+    background: white;
+    color: #31425c;
+    font-weight: 650;
+    letter-spacing: -.025em;
+    min-height: 38px;
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 8px 14px;
+    transition: background .14s, border-color .14s, box-shadow .14s;
+}
+.admin button:hover:enabled, .admin .ops-go:hover { background: #f6f8fc; border-color: #afbdd1 }
+.admin button.primary { color: white; background: var(--button); border-color: var(--button) }
+.admin button.primary:hover:enabled { background: #1947ba; border-color: #1947ba; filter: none }
+.admin button.plain { padding: 6px 7px; color: var(--muted); background: transparent; border-color: transparent; min-height: 32px; gap: 4px }
+.admin button.plain:hover:enabled { background: var(--tint); color: var(--button); border-color: transparent }
+.admin button.danger { color: #b22438; border-color: #f2c9cd }
+.admin button.danger:hover:enabled { background: #fff2f3; border-color: #edb2bd }
+.admin button:disabled { cursor: not-allowed }
+.admin :focus-visible { outline: 3px solid #759cff; outline-offset: 2px }
+.admin label { display: grid; gap: 7px; font-size: 13px; font-weight: 650; min-width: 0; color: #374860 }
+.admin :is(input:not([type=checkbox]), select, textarea) {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 450;
+    color: var(--ink);
+    max-width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 11px;
+    background: white;
+    border: 1px solid var(--stroke);
+    border-radius: 8px;
+    resize: vertical;
+}
+.admin label :is(input:not([type=checkbox]), textarea, select) { width: 100% }
+.admin :is(input,select,textarea):disabled { color: var(--muted); background: var(--page) }
+.admin :is(input:not([type=checkbox]),select,textarea):focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px #2461ec1c }
+.admin input::placeholder, .admin textarea::placeholder { color: #8490a3; font-weight: 400 }
+.admin input[type=checkbox] { accent-color: var(--button); width: 16px; height: 16px; margin: 0 }
+.admin label:has(> input[type=checkbox]) { display: flex; align-items: center }
+.ops-row, .ops-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0 }
+.ops-row { justify-content: space-between; gap: 14px }
+.ops-logo { display: inline-flex; align-items: center; gap: 10px; font: 760 23px/1.2 Arial,sans-serif; letter-spacing: -.05em }
+.ops-logo > span, .ops-avatar, .ops-identity > span, .metric-icon, .ops-empty > span {
+    display: inline-grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px;
+    color: var(--button); background: var(--tint);
+}
+.ops-logo > span { color: #fff; background: var(--button) }
+.ops-logo svg { transform: rotate(-15deg) }
+.ops-pill {
+    display: inline-flex; align-items: center; flex: none; white-space: nowrap;
+    font-size: 12px; font-weight: 700; line-height: 1.4; padding: 4px 9px; border-radius: 6px;
+}
+.ops-pill.gray { color: #566680; background: #eef1f6 }
+.ops-pill.green { color: #047455; background: #e2f7ef }
+.ops-pill.blue { color: #2355c8; background: var(--tint) }
+.ops-pill.amber { color: #965509; background: #fff3db }
+.ops-pill.red { color: #b0243c; background: #ffe5e9 }
+.ops-count { font-size: 14px; color: var(--button); margin-left: 5px }
+.admin [role=status], .admin [role=alert], .ops-alert {
+    border-radius: 9px; padding: 12px 15px; color: #096247; background: #e6f7ef; font-size: 14px;
+}
+.admin [role=alert], .ops-alert { background: #feedee; color: #a5243b }
+.ops-wait { margin: auto; display: grid; gap: 20px }
+
+/* Login */
+.admin.ops-auth {
+    justify-content: center; align-items: center; padding: 25px 16px;
+    background: radial-gradient(ellipse at 50% 20%, #e5edff, transparent 67%), var(--page);
+}
+.ops-login {
+    width: min(420px, 100%); padding: clamp(24px,5vw,40px);
+    background: white; border: 1px solid var(--line); border-radius: 20px;
+    box-shadow: 0 18px 60px #152d6110;
+}
+.ops-login h1 { margin: 32px 0 8px; font-size: 24px }
+.ops-login-host, .ops-login-tail, .ops-login-tail a { display: flex; align-items: center; gap: 7px; color: var(--muted) }
+.ops-login form { display: grid; gap: 18px; margin: 28px 0 22px }
+.ops-login form input, .ops-login button.primary { min-height: 46px; font-size: 15px }
+.ops-login button.primary { margin-top: 5px; width: 100% }
+.ops-login .password-input { position: relative }
+.ops-login .password-input input { padding-right: 46px }
+.ops-login .password-input button { position: absolute; right: 5px; top: 50%; transform: translateY(-50%) }
+.ops-login .password-input button[aria-pressed=true] { color: var(--button) }
+.ops-login-tail { justify-content: space-between; font-size: 13px }
+.ops-login-tail a:hover { color: var(--button) }
+.ops-login [role=alert] { margin-top: 18px }
+
+/* Navigation and workspace */
+.ops-frame { display: grid; grid-template-columns: 236px minmax(0,1fr); min-height: 100vh }
+.ops-rail {
+    position: sticky; top: 0; display: flex; flex-direction: column; height: 100vh; height: 100dvh;
+    border-right: 1px solid var(--line); background: white; overflow: auto; padding: 0 16px;
+}
+.ops-rail > .ops-row { min-height: 82px; padding-inline: 10px }
+.ops-identity, .ops-user { display: flex; align-items: center; gap: 10px; padding: 14px 10px }
+.ops-identity { background: #f6f8fb; border: 1px solid #e8edf5; border-radius: 11px }
+.ops-identity > span { background: #e5edff }
+.ops-identity small, .ops-user small { margin-top: 1px }
+.ops-rail nav { display: grid; gap: 4px; padding-bottom: 30px }
+.ops-rail nav > span { margin: 26px 12px 6px; color: var(--muted); font-weight: 600; font-size: 12px }
+.ops-rail nav button {
+    justify-content: flex-start; gap: 12px; min-height: 44px; border: 0; padding: 12px;
+    font-size: 14px; font-weight: 600; color: #485873;
+}
+.ops-rail nav button[aria-current=page], .ops-rail nav button[aria-current=page]:hover {
+    background: #eaf1ff; color: #174ece; font-weight: 700;
+}
+.ops-user { border-top: 1px solid var(--line); margin-top: auto; padding-block: 19px }
+.ops-avatar { background: #eef1f7; color: #42536e; border-radius: 50% }
+.ops-user button { margin-left: auto }
+.ops-body { min-width: 0 }
+.admin button.mobile-trigger, .admin button.ops-scrim { display: none }
+.ops-top {
+    min-height: 68px; background: white; border-bottom: 1px solid var(--line); padding: 12px var(--gutter);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.ops-top > div { flex-wrap: nowrap; font-size: 15px }
+.ops-top b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.admin .ops-go { flex: none; min-height: 36px; padding: 7px 12px }
+.ops-main { max-width: 1360px; padding: 32px var(--gutter) 52px; margin-inline: auto }
+.ops-heading { margin-bottom: 22px }
+.ops-heading + [role=alert] { margin-bottom: 16px }
+.ops-view, .ops-box { display: grid; gap: 20px; min-width: 0; grid-template-columns: minmax(0,1fr); align-content: start }
+.ops-box, .admin button.ops-metric {
+    border: 1px solid var(--line); border-radius: 14px; background: white; padding: 22px;
+    box-shadow: 0 2px 4px #1b3d7005;
+}
+.ops-box > .ops-row:first-child h2 + .plain { color: var(--button) }
+.ops-box .screen-movies, .ops-box .screen-filters { margin-top: 0 }
+.ops-footnote { font-size: 13px; color: var(--muted) }
+
+/* Overview */
+.ops-metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px }
+.admin button.ops-metric {
+    display: grid; justify-content: stretch; align-content: space-between; gap: 18px;
+    padding: 20px; font-size: 14px; text-align: left; color: #596982;
+}
+.admin button.ops-metric:hover:enabled { border-color: #9cbaff; background: #fff; box-shadow: 0 5px 20px #1f509514 }
+.ops-metric .ops-cluster { flex-wrap: nowrap }
+.ops-metric strong { font-size: clamp(24px,2vw,30px); line-height: 1.2; color: var(--ink); letter-spacing: -.045em }
+.metric-money .metric-icon { background: #e6f8f2; color: #058364 }
+.metric-schedule .metric-icon, .metric-products .metric-icon { background: #f1edff; color: #7554cc }
+.metric-customers .metric-icon { background: #fff2e3; color: #be5c12 }
+.ops-steps { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; border-color: #cedefc }
+.ops-steps p { margin-top: 5px; font-size: 13px; color: var(--muted) }
+.ops-steps > div:last-child { display: flex; flex-wrap: wrap; gap: 8px }
+.ops-steps button { padding: 8px 10px; border-color: var(--line) }
+.ops-steps button span { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--tint); color: var(--button) }
+.ops-steps .complete { background: #e2f7ef; color: #047455 }
+.ops-overview, .ops-settings { display: grid; gap: 20px; grid-template-columns: minmax(0,1.55fr) minmax(315px,1fr) }
+.ops-overview .ops-box { grid-template-rows: auto 1fr }
+.ops-overview .ops-row { gap: 8px }
+.ops-upcoming { list-style: none; margin: 0; padding: 0 }
+.ops-upcoming li { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding: 14px 0 }
+.ops-upcoming li:first-child { border-top: 0; padding-top: 4px }
+.ops-upcoming li:last-child { padding-bottom: 0 }
+.ops-upcoming small { font-size: 13px }
+.ops-empty {
+    display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    min-height: 210px; padding: 30px 12px; color: var(--muted); font-size: 13px; gap: 6px;
+}
+.ops-empty > span { width: 50px; height: 50px; margin-bottom: 8px; border-radius: 16px }
+.ops-empty h3 { color: #40516c }
+.ops-empty button { margin-top: 10px }
+
+/* Lists, search and editor dialogs */
+.ops-table { max-width: 100%; min-width: 0; overflow: auto; align-self: start }
+.ops-table table { width: 100%; text-align: left; border-spacing: 0; font-size: 14px }
+.ops-table th, .ops-table td {
+    text-align: left; vertical-align: middle; padding: 14px 12px; border-bottom: 1px solid #e9edf3;
+    white-space: nowrap;
+}
+.ops-table th { padding-block: 11px; background: #f5f7fa; color: #586980; font-size: 13px; font-weight: 650; border: 0 }
+.ops-table th:first-child { border-radius: 8px 0 0 8px }
+.ops-table th:last-child { border-radius: 0 8px 8px 0 }
+.ops-table td { color: #2c3c57 }
+.ops-table td:has(small), .ops-table td:has(strong), .ops-table td:first-child { white-space: normal; min-width: 100px; max-width: 240px }
+.ops-table td .ops-cluster { flex-wrap: nowrap; gap: 6px }
+.ops-table small { white-space: normal; overflow-wrap: anywhere }
+.ops-audit td:nth-child(4) { white-space: normal; max-width: 460px }
+.ops-products td:nth-child(7) { color: var(--button); font-weight: bold }
+.ops-table tbody tr:hover { background: #fafbfe }
+.ops-table tbody tr:last-child td { border-bottom: 0 }
+.ops-table button { font-size: 13px; min-height: 32px; padding: 6px 10px; white-space: nowrap }
+.ops-pager { display: flex; align-items: center; justify-content: center; gap: 18px; color: var(--muted); font-size: 13px }
+.ops-pager button { min-height: 34px; padding: 6px 10px }
+.ops-search { position: relative; width: min(260px,100%) }
+.ops-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted) }
+.admin .ops-search input[type=search] { padding-left: 36px }
+.ops-event label { flex: 1 1 280px; max-width: 480px }
+.ops-event h3 { font-size: 13px; margin-bottom: 8px; color: #374860 }
+.ops-inventory { display: flex; flex-wrap: wrap; gap: 12px 0; background: #f6f8fb; padding: 16px 0; border-radius: 10px }
+.ops-inventory span { flex: 1 0 120px; display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--muted); border-left: 1px solid var(--line) }
+.ops-inventory span:first-child { border: 0 }
+.ops-inventory b { color: var(--ink); font-size: 18px }
+.ops-inventory span:last-child b { color: var(--button) }
+.ops-dialog {
+    margin: auto; width: min(590px,calc(100% - 28px)); max-width: none; max-height: calc(100dvh - 42px);
+    border: 0; border-radius: 16px; padding: 0 26px 24px; background: white; color: var(--ink);
+    box-shadow: 0 24px 90px #08193330; overscroll-behavior: contain;
+}
+.ops-dialog::backdrop { background: #101e3870; backdrop-filter: blur(2px) }
+body:has(.ops-dialog[open]) { overflow: hidden }
+.ops-dialog[open], .admin .ops-dialog form, .ops-dialog section, .ops-settings form { display: grid; grid-template-columns: minmax(0,1fr); gap: 18px }
+.ops-dialog .dialog-title {
+    position: sticky; top: 0; z-index: 1; background: white; padding: 20px 0 16px;
+    border-bottom: 1px solid var(--line);
+}
+.ops-dialog > .dialog-title h2 { font-size: 20px }
+.ops-dialog .ops-empty { min-height: 120px; padding-block: 16px }
+.ops-dialog pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; padding: 14px; background: var(--page); border-radius: 8px; font-size: 13px }
+.ops-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px }
+.ops-fields .wide { grid-column: 1/-1 }
+.ops-form-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 4px }
+.ops-form-buttons .danger:first-child { margin-right: auto }
+.ops-settings { align-items: start }
+.ops-settings form > button { justify-self: end }
+.ops-settings .ops-go { justify-self: start }
+.ops-settings .danger { margin-left: auto }
+.ops-settings .ops-row + p { color: var(--muted) }
+.ops-settings hr { margin: 0; height: 0; border: 0; border-top: 1px solid var(--line) }
+.ops-members .platform-member-form { margin: 0; align-items: end }
+.ops-members input { min-width: 0 }
+.ops-members label { flex: 1 1 245px }
+.ops-members .platform-sites { margin: 0 }
+.ops-members .platform-sites li:last-child { padding-bottom: 0 }
+
+.platform-content {
+    display: grid;
+    gap: 16px;
+}
+
+.platform-content #platform-create:empty {
+    display: none;
+}
+
+.platform-heading, .platform-sites li, .platform-member-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.platform-heading, .platform-sites li {
+    justify-content: space-between;
+}
+
+.platform-heading h2, .platform-heading .primary, .platform-sites .quiet,
+.platform-member-form label, .platform-member-form .primary {
+    margin: 0;
+}
+
+.platform-sites {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+}
+
+.platform-sites li {
+    border-top: 1px solid var(--line);
+    padding-block: 12px;
+    overflow-wrap: anywhere;
+}
+
+.platform-member-form {
+    align-items: end;
+    margin-top: 12px;
+}
+
+.platform-form {
+    max-width: 560px;
+}
+
+.platform-form select {
+    max-width: 100%;
+}
+
+
+@media (max-width: 1199px) {
+    .ops-frame { grid-template-columns: 208px minmax(0,1fr) }
+    .ops-rail { padding-inline: 12px }
+    .ops-metrics { grid-template-columns: repeat(2,minmax(0,1fr)) }
+    .admin button.ops-metric { gap: 12px; padding: 16px 18px }
+    .ops-overview, .ops-settings { grid-template-columns: minmax(0,1fr) }
+    .ops-steps > div:last-child { width: 100% }
+    .ops-steps button { flex: 1 1 auto }
+}
+@media (max-width: 900px) {
+    .ops-frame { display: block }
+    .admin .ops-frame .mobile-trigger { display: inline-flex; flex: none; padding: 6px }
+    .ops-rail { position: fixed; left: 0; width: min(290px,90vw); z-index: 5; visibility: hidden }
+    .menu-visible .ops-rail { visibility: visible }
+    .admin button.ops-scrim { display: block; position: fixed; z-index: 4; inset: 0; background: #172c4f70; border: 0; border-radius: 0 }
+    .admin button.ops-scrim:hover:enabled { background: #172c4f70 }
+    body:has(.menu-visible) { overflow: hidden }
+}
+@media (max-width: 670px) {
+    .admin { --gutter: 14px }
+    .admin h1 { font-size: 23px }
+    .admin h2 { font-size: 17px }
+    .ops-top { min-height: 60px; gap: 6px; padding-inline: 8px 14px }
+    .ops-top > div { gap: 6px; font-size: 14px }
+    .admin .ops-go { font-size: 12px; padding: 6px 9px }
+    .ops-main { padding-block: 22px 32px }
+    .ops-heading { margin-bottom: 16px }
+    .ops-metrics { gap: 10px }
+    .admin button.ops-metric { gap: 15px; padding: 14px 12px; font-size: 12px }
+    .ops-metric strong { font-size: 21px }
+    .ops-metric .ops-cluster { gap: 7px }
+    .metric-icon { width: 28px; height: 28px; border-radius: 8px }
+    .ops-box { padding: 16px }
+    .ops-box, .ops-view, .ops-overview, .ops-settings { gap: 14px }
+    .ops-table td, .ops-table th { padding: 10px 8px; font-size: 13px }
+    .ops-search { width: 100% }
+    .ops-steps button { flex-basis: 100%; justify-content: flex-start }
+    .ops-steps button > svg { margin-left: auto }
+    .ops-inventory span { flex-basis: 50%; border: 0 }
+    .ops-fields { grid-template-columns: minmax(0,1fr); gap: 14px }
+    .ops-dialog { padding: 0 16px 18px }
+    .ops-dialog .dialog-title { padding: 14px 0 12px }
+    .ops-dialog .ops-form-buttons button { padding-inline: 9px }
+    .ops-table:not(.screen-table) table, .ops-table:not(.screen-table) tbody { display: block }
+    .ops-table:not(.screen-table) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+    .ops-table:not(.screen-table) tr { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; padding: 10px 0; align-items: center; border-top: 1px solid var(--line) }
+    .ops-table:not(.screen-table) td { border: 0; padding: 0; max-width: none; min-width: 0; white-space: normal }
+    .ops-products.ops-table tr { grid-template-columns: repeat(4,minmax(0,1fr)); padding-block: 16px }
+    .ops-products td:first-child { grid-area: 1 / 1 / 2 / 4 }
+    .ops-products td:nth-child(2) { justify-self: end }
+    .ops-products td:nth-child(3) { grid-area: 2 / 1 / 3 / 3; font-weight: 700 }
+    .ops-products td:last-child { grid-area: 2 / 3 / 3 / 5; justify-self: end }
+    .ops-products td[data-label] { color: var(--ink); font-weight: 650 }
+    .ops-products td[data-label]::before { display: inline-block; content: attr(data-label); color: var(--muted); font-weight: 400; margin-right: 5px }
+    .ops-customers td:nth-child(2) { grid-area: 2 / 1; color: var(--muted) }
+    .ops-customers td:nth-child(3), .ops-customers td:last-child { justify-self: end }
+    .ops-orders.ops-table tr { grid-template-columns: minmax(0,1fr) auto auto }
+    .ops-orders td:first-child { grid-area: 1 / 1 / 2 / 3 }
+    .ops-orders td:last-child { grid-area: 1 / 3 }
+    .ops-orders td:nth-child(4) { text-align: right }
+    .ops-orders td:nth-child(6) { grid-column: 2 / -1; justify-self: end }
+    .ops-audit td:first-child { color: var(--muted) }
+    .ops-audit td:nth-child(4) { grid-area: 3 / 1 / 4 / -1 }
+    .ops-history td:nth-child(even) { text-align: right }
+    .ops-overview .ops-table td:nth-child(2) { grid-area: 1 / 1; font-weight: bold }
+    .ops-overview .ops-table td:nth-child(4) { grid-area: 1 / 2 }
+    .ops-overview .ops-table td:nth-child(3), .ops-overview .ops-table td:nth-child(4) { text-align: right }
+}
